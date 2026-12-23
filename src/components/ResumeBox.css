@@ -1,231 +1,542 @@
-.resume-box {
-    position: relative;
-    max-width: 1200px;
-    margin: 2rem auto;
-    background: var(--bg-card);
-    border-radius: 1rem;
-    border: 1px solid var(--border-color);
-    overflow: hidden;
-    padding: 1rem;
+.club {
+  --bg: light-dark(#faf3eb, #241a17);
+  --paper: light-dark(#fffaf4, #352620);
+  --ink: light-dark(#452a24, #faece6);
+  --sub: light-dark(#705046, #dec0b4);
+  --rust: light-dark(#9e402a, #ffb299);
+  --edge: light-dark(#e5d0bf, #60463c);
+  --peach: light-dark(#f7e2d2, #55352b);
+  --pad: clamp(16px, 4cqw, 40px);
+  container-type: inline-size;
+  font:
+    14px/1.5 "Avenir Next",
+    system-ui,
+    sans-serif;
+  color: var(--ink);
+  background: var(--bg);
+  max-width: 1160px;
+  margin: auto;
+  overflow-wrap: anywhere;
+}
+.club * {
+  box-sizing: border-box;
+  min-width: 0;
+}
+.club [hidden] {
+  display: none !important;
+}
+.club :is(h1, h2, p, h3) {
+  margin: 0;
+}
+.club :is(.row, nav, button, .meta) {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  flex-wrap: wrap;
+}
+.club .between {
+  justify-content: space-between;
+}
+.club .mono {
+  font:
+    12px/1.5 ui-monospace,
+    monospace;
+}
+.club button,
+.club select {
+  font:
+    650 13px/1.4 "Avenir Next",
+    system-ui,
+    sans-serif;
+  color: var(--rust);
+  border: 0;
+  background: none;
+  padding: 9px 13px;
+  border-radius: 9px;
+  min-height: 42px;
+  justify-content: center;
+}
+.club select {
+  border: 1px solid var(--edge);
+  background: var(--paper);
+  max-width: 100%;
+}
+.club button:hover {
+  background: var(--peach);
+}
+.club nav {
+  padding: 0 var(--pad);
+  gap: 24px;
+  border-bottom: 1px solid var(--edge);
+}
+.club nav button {
+  padding: 12px 0;
+  border-radius: 0;
+  border-bottom: 3px solid transparent;
+  color: var(--sub);
+  gap: 6px;
+}
+.club nav button[aria-pressed="true"] {
+  border-color: var(--rust);
+  color: var(--rust);
+}
+.club nav button:hover {
+  background: none;
+  color: var(--rust);
+}
+.club .solid {
+  background: var(--rust);
+  color: var(--bg);
+  padding-inline: 18px;
+}
+.club .solid:hover {
+  opacity: 0.9;
+}
+.club .content {
+  padding: clamp(24px, 4cqw, 40px) var(--pad);
+}
+.club h1 {
+  font:
+    400 clamp(40px, 6.3cqw, 65px) / 1.02 Georgia,
+    serif;
+  letter-spacing: -0.06em;
+}
+.club h1 em {
+  color: var(--rust);
+}
+.club .tag {
+  font:
+    700 11px/1.5 ui-monospace,
+    monospace;
+  letter-spacing: 0.115em;
+  text-transform: uppercase;
+  color: var(--rust);
+  margin-bottom: 12px;
+}
+.club .intro {
+  color: var(--sub);
+  margin: 15px 0 22px;
+  max-width: 43ch;
+  font-size: 15px;
+}
+.club .duo {
+  display: grid;
+  grid-template-columns: 1.13fr 1fr;
+  align-items: center;
+  gap: clamp(20px, 4cqw, 46px);
+}
+.club .poster {
+  background-color: #ad4931;
+  background-image:
+    linear-gradient(#ffecd21c 1px, transparent 1px),
+    linear-gradient(90deg, #ffecd21c 1px, transparent 1px),
+    radial-gradient(ellipse at 12% 110%, #f5aa68, transparent 70%),
+    linear-gradient(140deg, #ad4931, #6d3026);
+  background-size:
+    22px 22px,
+    22px 22px,
+    auto,
+    auto;
+  border-radius: 15px;
+  position: relative;
+  padding: 16px;
+  display: grid;
+  justify-items: center;
+  isolation: isolate;
+  overflow: hidden;
+}
+.club .poster:before {
+  content: "";
+  position: absolute;
+  inset: 12px;
+  border: 1px solid #ffe4bc73;
+  border-radius: 9px;
+  z-index: -1;
+}
+.club .bot {
+  width: min(89%, 310px);
+  display: block;
+  margin: 0 auto;
+  height: auto;
+}
+.club .poster .mono {
+  color: #fff6e4;
+  letter-spacing: 0.15em;
+  font-size: 11px;
+  margin-bottom: 8px;
+  font-weight: bold;
+}
+.club .stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-top: 26px;
+}
+.club .stats div + div {
+  padding-left: 15px;
+  border-left: 1px solid var(--edge);
+}
+.club .stats b {
+  display: block;
+  font:
+    normal 29px/1.2 Georgia,
+    serif;
+  letter-spacing: -0.05em;
+}
+.club small {
+  font-size: 12px;
+  color: var(--sub);
+}
+.club .fact {
+  margin-top: 26px;
+  border: 1px solid var(--edge);
+  background: var(--paper);
+  padding: 15px 18px;
+  border-radius: 13px;
+  display: grid;
+  align-items: center;
+  grid-template-columns: auto 1fr auto;
+  gap: 16px;
+}
+.club .dice {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  color: var(--rust);
+  background: var(--peach);
+  transform: rotate(-7deg);
+}
+.club .fact .tag {
+  margin: 0 0 3px;
+}
+.club .shelf {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+  margin: 24px 0 16px;
+}
+.club .prize {
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  background: var(--paper);
+  border: 1px solid var(--edge);
+  color: var(--ink);
+  padding: 20px 14px 16px;
+  gap: 9px;
+  border-radius: 14px;
+  text-align: center;
+}
+.club .prize[aria-pressed="true"] {
+  border-color: var(--rust);
+  box-shadow: inset 0 0 0 1px var(--rust);
+}
+.club .medal {
+  display: grid;
+  place-items: center;
+  width: 84px;
+  height: 84px;
+  border-radius: 50%;
+  box-shadow: 0 4px #57281e;
+  border: 3px solid #57281e;
+  background: var(--metal);
+  color: #54261f;
+  outline: 2px dashed #54261f77;
+  outline-offset: -10px;
+  margin: 3px 0 10px;
+}
+.club .medal svg {
+  width: 34px;
+  height: 34px;
+  stroke-width: 2.3;
+}
+.club h2,
+.club .prize b {
+  font:
+    700 21px/1.15 Georgia,
+    serif;
+  letter-spacing: -0.035em;
+}
+.club .activity {
+  background: var(--peach);
+  padding: 20px;
+  border-radius: 12px;
+}
+.club .activity p {
+  margin-top: 6px;
+  color: var(--sub);
+}
+.club .days {
+  display: grid;
+  grid-template-columns: repeat(28, 1fr);
+  gap: 4px;
+  margin: 18px 0 7px;
+}
+.club .days span {
+  aspect-ratio: 1;
+  border-radius: 4px;
+  background: var(--paper);
+}
+.club .days span.on {
+  background: var(--rust);
+}
+.club .days span.run {
+  background: var(--rust);
+  box-shadow:
+    inset 0 0 0 2px var(--rust),
+    inset 0 0 0 3px var(--bg);
+}
+.club .versus {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin: 22px 0 10px;
+}
+.club .player {
+  border-radius: 13px;
+  background: var(--peach);
+  padding: 16px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.club .player:last-child {
+  background: var(--paper);
+  border: 1px solid var(--edge);
+}
+.club .player .bot {
+  width: 94px;
+  flex: none;
+  margin: 0;
+}
+.club .player:last-child .bot {
+  filter: hue-rotate(135deg);
+}
+.club .line {
+  display: grid;
+  grid-template-columns: 1fr 1.5fr 1fr;
+  align-items: center;
+  text-align: center;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--edge);
+  font-size: 13px;
+  color: var(--sub);
+}
+.club .line b {
+  font-size: 16px;
+  color: var(--ink);
+}
+.club .pocket {
+  width: min(100%, 350px);
+  margin: auto;
+  gap: 0;
+  padding: 28px;
+  color: #fff4e2;
+  box-shadow: 0 12px 20px #56291124;
+  transform: none;
+}
+.club .pocket h2 {
+  font:
+    italic 32px/1 Georgia,
+    serif;
+  letter-spacing: -0.045em;
+}
+.club .pocket .bot {
+  width: 77%;
+}
+.club .pocket .mono {
+  letter-spacing: 0.03em;
+  margin: 6px 0 0;
+}
+.club .pocket .row {
+  border-top: 1px dashed #ffe4bc91;
+  margin-top: 17px;
+  padding-top: 15px;
+  justify-content: space-evenly;
+  width: 100%;
+  font-size: 12px;
+  font-weight: 650;
+}
+.club .check {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 42px;
+}
+.club input {
+  accent-color: var(--rust);
+  width: 17px;
+  height: 17px;
+}
+.club .space {
+  margin-top: 18px;
+}
+.club .note {
+  font-size: 13px;
+  margin-top: 12px;
+  color: var(--sub);
 }
 
-.profile-section {
-    padding: 2rem;
-    display: flex;
-    gap: 2rem;
-    border-bottom: 1px solid var(--border-color);
+.club nav[aria-label] {
+  gap: clamp(10px, 3cqw, 30px);
 }
-
-.profile-image {
-    width: 150px;
-    height: 150px;
-    border-radius: 50%;
-    border: 4px solid var(--primary-color);
-}
-
-.profile-info {
-    flex: 1;
-}
-
-.profile-info h2 {
-    font-size: 2rem;
-    margin-bottom: 0.5rem;
-}
-
-.bio {
-    color: var(--text-secondary);
-    margin-bottom: 1rem;
-}
-
-.profile-stats {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 1.5rem;
-    color: var(--text-secondary);
-}
-
-.profile-stats span {
-    display: flex;
+@container (max-width:680px) {
+  .club nav[aria-label] {
+    gap: 3px;
+  }
+  .club .duo {
+    grid-template-columns: 1fr;
+  }
+  .club .poster:not(.pocket) .bot {
+    width: min(78%, 220px);
+  }
+  .club nav {
+    justify-content: space-between;
+    gap: 4px;
+  }
+  .club nav button {
+    flex-direction: column;
+    font-size: 12px;
+    gap: 5px;
+  }
+  .club .fact {
+    grid-template-columns: auto 1fr;
+    gap: 10px;
+  }
+  .club .fact button {
+    grid-column: 2;
+    justify-self: start;
+    padding-inline: 0;
+  }
+  .club .shelf {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+  .club .prize {
+    grid-template-columns: auto 1fr;
+    text-align: left;
+    justify-items: start;
     align-items: center;
-    gap: 0.5rem;
+    gap: 3px 15px;
+    padding: 12px;
+  }
+  .club .medal {
+    width: 54px;
+    height: 54px;
+    grid-row: 1/3;
+    margin: 0;
+    outline-offset: -7px;
+  }
+  .club .medal svg {
+    width: 24px;
+    height: 24px;
+  }
+  .club .player {
+    flex-direction: column;
+    padding: 12px 5px;
+    text-align: center;
+    gap: 4px;
+  }
+  .club .player h2 {
+    font-size: 17px;
+  }
+  .club .days {
+    grid-template-columns: repeat(14, 1fr);
+  }
+  .club .line b {
+    font-size: 13px;
+  }
+  .club .line {
+    font-size: 12px;
+  }
+
+  .club .stats div + div {
+    padding-left: 9px;
+  }
 }
-
-.activity-section,
-.skills-section,
-.repositories-section {
-    padding: 2rem;
-    border-bottom: 1px solid var(--border-color);
+.club button,
+.club select,
+.club input[type="checkbox"],
+.club label {
+  cursor: pointer;
 }
-
-.charts-container {
-    display: grid;
-    grid-template-columns: 2fr 1fr;
-    gap: 2rem;
-    margin-top: 1.5rem;
+.club svg {
+  width: 17px;
+  height: 17px;
+  flex: none;
 }
-
-.activity-chart,
-.contribution-type-chart {
-    background: var(--bg-dark);
-    padding: 1.5rem;
-    border-radius: 0.75rem;
-    border: 1px solid var(--border-color);
+.club .medal {
+  background: var(--peach);
 }
-
-.activity-chart h4,
-.contribution-type-chart h4 {
-    margin-bottom: 1rem;
-    color: var(--text-secondary);
+.club .check input {
+  width: 17px;
 }
-
-.skills-container {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.75rem;
-    margin-top: 1rem;
+.club form input {
+  width: min(100%, 310px);
+  min-height: 44px;
+  background: var(--paper);
+  color: var(--ink);
+  border: 1px solid var(--edge);
+  border-radius: 9px;
+  padding: 10px;
+  font-size: 16px;
 }
-
-.skill-badge {
-    background: rgba(29, 185, 84, 0.1);
-    color: var(--primary-color);
-    padding: 0.5rem 1rem;
-    border-radius: 2rem;
-    font-size: 0.875rem;
-    border: 1px solid rgba(29, 185, 84, 0.2);
+.club .content {
+  padding-inline: 0;
 }
-
-.repo-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-    gap: 1.5rem;
-    margin-top: 1.5rem;
+.club nav[aria-label] {
+  padding-inline: 0;
 }
-
-.repo-card {
-    background: var(--bg-dark);
-    border: 1px solid var(--border-color);
-    border-radius: 0.75rem;
-    padding: 1.5rem;
-    transition: all 0.2s ease;
+.club .poster {
+  text-align: center;
 }
-
-.repo-card h3 {
-    color: var(--primary-color);
-    margin-bottom: 0.75rem;
-    font-size: 1.25rem;
+.club .pocket .mono {
+  max-width: 100%;
 }
-
-.repo-card p {
-    color: var(--text-secondary);
-    margin-bottom: 1rem;
-    font-size: 0.875rem;
+.club button:disabled {
+  opacity: 0.65;
+  cursor: wait;
 }
-
-.repo-stats,
-.repo-dates {
-    display: flex;
-    gap: 1rem;
-    margin-bottom: 1rem;
-    color: var(--text-secondary);
-    font-size: 0.875rem;
+.club .stats b {
+  font-size: clamp(19px, 3.2cqw, 30px);
 }
-
-.repo-stats span,
-.repo-dates span {
-    display: flex;
-    align-items: center;
-    gap: 0.25rem;
+.club .player .bot {
+  max-width: 85%;
 }
-
-.repo-language {
-    color: var(--primary-color);
+.club a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
-
-.repo-link {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5rem;
-    color: var(--primary-color);
-    text-decoration: none;
-    font-size: 0.875rem;
-    transition: all 0.2s ease;
+.club .note {
+  margin-top: 15px;
 }
-
-.repo-link:hover {
-    text-decoration: underline;
+@container (max-width:680px) {
+  .club nav[aria-label] {
+    width: 100%;
+    justify-content: space-between;
+  }
+  .club .check {
+    min-height: 44px;
+  }
+  .club .content {
+    padding-top: 18px;
+  }
 }
-
-.github-profile-button {
-    position: absolute;
-    top: 1rem;
-    right: 1rem;
-    background-color: var(--primary-color);
-    color: #ffffff;
-    padding: 0.5rem 1rem;
-    border-radius: 0.5rem;
-    font-size: 0.875rem;
-    text-decoration: none;
-    transition: background-color 0.2s ease;
-    z-index: 10;
-    display: inline-block;
-    white-space: nowrap;
+.club .highlights {
+  align-items: start;
+  margin-top: 30px;
+  border-top: 1px solid var(--edge);
+  padding-top: 24px;
 }
-
-.github-profile-button:hover {
-    background-color: var(--primary-hover-color);
+.club .highlights .note {
+  font-size: 14px;
+  margin-top: 9px;
 }
-
-@media (max-width: 768px) {
-    .profile-section {
-        flex-direction: column;
-        align-items: center;
-        text-align: center;
-    }
-
-    .resume-box {
-        /* margin: 1rem; */
-        padding: 1rem;
-    }
-
-    .profile-stats {
-        justify-content: center;
-    }
-
-    .charts-container {
-        grid-template-columns: 1fr;
-    }
+.resume-app .club h1[tabindex="-1"]:focus {
+  outline: none;
 }
-
-.github-profile-button {
-    font-size: 0.75rem;
-    /* Adjust button size for smaller screens */
-    padding: 0.4rem 0.8rem;
-    top: 0.5rem;
-    right: 0.5rem;
-}
-
-.github-profile-button:hover {
-    transform: translateY(-1px);
-    filter: brightness(1.1);
-}
-
-@media (max-width: 480px) {
-    .github-button {
-        font-size: 0.7rem;
-        /* Further reduce font size */
-        padding: 0.3rem 0.6rem;
-        top: 0.25rem;
-        right: 0.25rem;
-    }
-
-    .resume-box {
-        padding: 0;
-    }
-
-    .activity-section,
-    .skills-section,
-    .repositories-section {
-        padding: 8px;
-        border-bottom: 1px solid var(--border-color);
-    }
+.club .days span.run {
+  background: var(--rust);
 }
