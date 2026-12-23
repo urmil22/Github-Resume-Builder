@@ -1,28 +1,39 @@
 :root {
-  --primary-color: #3b82f6;
-  --bg-dark: #0d1117;
-  --bg-card: #161b22;
-  --text-primary: #c9d1d9;
-  --text-secondary: #8b949e;
-  --border-color: #30363d;
+  color-scheme: light dark;
+  --resume-background: light-dark(#faf3eb, #241a17);
+  --resume-surface: light-dark(#fffaf4, #312420);
+  --resume-text: light-dark(#452a24, #faece6);
+  --resume-muted: light-dark(#6c4f47, #dec0b4);
+  --resume-border: light-dark(#e8d7ca, #5b443a);
+  --resume-input-border: light-dark(#a38172, #a88373);
+  --resume-accent: light-dark(#9e402a, #ffb299);
+  --resume-on-accent: light-dark(#fff, #4a2117);
+  --resume-tint: light-dark(#f5e2d6, #59382e);
+  --resume-error: light-dark(#9a203e, #ffabb9);
+  --resume-mono: ui-monospace, "SFMono-Regular", Consolas, monospace;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
 }
 
 body {
-  background-color: var(--bg-dark);
-  color: var(--text-primary);
+  margin: 0;
+  background: var(--resume-background);
+  color: var(--resume-text);
   min-height: 100vh;
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: "Avenir Next", "Segoe UI", system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
 }
 
-* {
-  box-sizing: border-box;
-  padding: 0;
-  margin: 0;
+button,
+input,
+textarea {
+  font: inherit;
 }
 
 a {
   color: inherit;
-  text-decoration: none;
 }
